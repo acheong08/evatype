@@ -1,6 +1,6 @@
 url = "https://evatype.dev"
 title = "EVA Type"
-description = "Nine free display fonts in the style of Neon Genesis Evangelion's English lettering, with CSS for the glow and softness of a CRT."
+description = "Fonts for the English lettering of Neon Genesis Evangelion, with CSS for the CRT glow."
 repo = "https://github.com/acheong08/evatype"
 # Folder that holds eva.css and the WOFF2 files, relative to url. The release
 # workflow fills it.

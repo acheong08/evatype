@@ -13,57 +13,43 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#040303">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/{{ index .Meta "cdn" }}/EVA-Genesis.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/{{ index .Meta "cdn" }}/EVA-Opening.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/{{ index .Meta "cdn" }}/eva.css">
   <link rel="stylesheet" href="/site.css">
 </head>
 <body class="eva-ivory">
   <nav class="bar">
-    <a class="brand eva-relay" href="/">EVA TYPE</a>
+    <a class="brand eva-opening" href="/">EVA TYPE</a>
     <a href="#fonts">Fonts</a>
     <a href="#effects">Effects</a>
     <a href="#use">Use</a>
-    <a href="#download">Download</a>
     <a href="{{ index .Meta "repo" }}">GitHub</a>
   </nav>
 
-  <header class="hero eva-screen eva-grain eva-fixed">
-    <div class="card" aria-label="Neon Genesis EVA Type. Episode 1: nine display fonts.">
+  <header class="hero eva-screen eva-grain" style="--eva-soft: .35; --eva-fringe: .4">
+    <div class="card">
       <p class="eva-genesis eva-tv top" aria-hidden="true">NEON<br>GENESIS</p>
-      <h1 class="eva-genesis eva-tv mast" data-fit>EVA TYPE</h1>
-      <p class="eva-episode eva-tv label" aria-hidden="true">EPISODE:1</p>
-      <p class="eva-eyecatch eva-tv title" aria-hidden="true">NINE DISPLAY FONTS</p>
+      <h1 class="eva-opening eva-red eva-tv mast" data-fit>EVA TYPE</h1>
     </div>
+    <p class="lede">Fonts for the English lettering of Neon Genesis Evangelion, and CSS for the CRT glow.</p>
+    <div class="actions">
+      <a class="button primary" href="{{ index .Meta "repo" }}/releases/latest/download/EVA-Type-Web.zip">Download for web <small>WOFF2 + CSS</small></a>
+      <a class="button" href="{{ index .Meta "repo" }}/releases/latest/download/EVA-Type-Desktop.zip">Download for desktop <small>TTF</small></a>
+    </div>
+    <button class="snippet copy" type="button" data-copy='&lt;link rel="stylesheet" href="{{ .Site.Url }}{{ index .Meta "cdn" }}/eva.css"&gt;'><code>&lt;link rel="stylesheet" href="{{ .Site.Url }}{{ index .Meta "cdn" }}/eva.css"&gt;</code></button>
   </header>
 
   <main>
-    <section class="intro">
-      <p>Free fonts for the English lettering of <i>Neon Genesis Evangelion</i>: the stacked
-      title cards, episode labels, the logo, the countdown timer and the MAGI screens. One
-      stylesheet loads them all and adds the softness, glow and color fringing of a 1995
-      broadcast, written as CSS classes so the text stays text.</p>
-      <div class="actions">
-        <a class="button primary" href="{{ index .Meta "repo" }}/releases/latest/download/EVA-Type-Web.zip">Download for web <small>WOFF2 + CSS</small></a>
-        <a class="button" href="{{ index .Meta "repo" }}/releases/latest/download/EVA-Type-Desktop.zip">Download for desktop <small>TTF</small></a>
-      </div>
-      <button class="snippet copy" type="button" data-copy='&lt;link rel="stylesheet" href="{{ .Site.Url }}{{ index .Meta "cdn" }}/eva.css"&gt;'>
-        <code>&lt;link rel="stylesheet" href="{{ .Site.Url }}{{ index .Meta "cdn" }}/eva.css"&gt;</code>
-      </button>
-    </section>
-
     <section id="fonts">
-      <header class="episode">
-        <p class="eva-episode eva-glow">EPISODE:2</p>
-        <h2 class="eva-eyecatch eva-tv">THE NINE FONTS</h2>
-      </header>
-      <label class="tryout">Try your own words
-        <input id="tryout" type="text" maxlength="60" placeholder="Type here to set every sample" spellcheck="false">
+      <h2 class="eva-eyecatch">Fonts</h2>
+      <label class="tryout">Preview text
+        <input id="tryout" type="text" maxlength="60" spellcheck="false">
       </label>
-      <ul class="fonts eva-screen">
+      <ul class="fonts">
       <li class="font">
         <div class="font-meta">
           <h3>EVA Genesis</h3>
-          <p>Stacked TV masthead. Heavy verticals, fine horizontal serifs, shortened descenders.</p>
+          <p>Stacked TV masthead. Heavy verticals, fine horizontal serifs.</p>
           <button class="copy" data-copy="eva-genesis" type="button"><code>.eva-genesis</code></button>
         </div>
         <p class="sample eva-genesis" contenteditable="plaintext-only" spellcheck="false" data-text="NEON GENESIS">NEON GENESIS</p>
@@ -71,7 +57,7 @@
       <li class="font">
         <div class="font-meta">
           <h3>EVA Episode</h3>
-          <p>The episode number and label, with a flag-shaped numeral 1.</p>
+          <p>Episode label, with a flag-shaped 1.</p>
           <button class="copy" data-copy="eva-episode" type="button"><code>.eva-episode</code></button>
         </div>
         <p class="sample eva-episode" contenteditable="plaintext-only" spellcheck="false" data-text="EPISODE:01">EPISODE:01</p>
@@ -79,7 +65,7 @@
       <li class="font">
         <div class="font-meta">
           <h3>EVA Eyecatch</h3>
-          <p>A narrower sans for the title under the episode number.</p>
+          <p>Narrow sans for the episode title.</p>
           <button class="copy" data-copy="eva-eyecatch" type="button"><code>.eva-eyecatch</code></button>
         </div>
         <p class="sample eva-eyecatch" contenteditable="plaintext-only" spellcheck="false" data-text="ANGEL ATTACK">ANGEL ATTACK</p>
@@ -87,7 +73,7 @@
       <li class="font">
         <div class="font-meta">
           <h3>EVA Finale</h3>
-          <p>Condensed serif for sentence-case episode titles.</p>
+          <p>Condensed serif for sentence-case titles.</p>
           <button class="copy" data-copy="eva-finale" type="button"><code>.eva-finale</code></button>
         </div>
         <p class="sample eva-finale" contenteditable="plaintext-only" spellcheck="false" data-text="Take care of yourself.">Take care of yourself.</p>
@@ -95,7 +81,7 @@
       <li class="font">
         <div class="font-meta">
           <h3>EVA Rebuild</h3>
-          <p>Extra-narrow serif with a sans 1, colon and period.</p>
+          <p>Extra-narrow serif from the films.</p>
           <button class="copy" data-copy="eva-rebuild" type="button"><code>.eva-rebuild</code></button>
         </div>
         <p class="sample eva-rebuild" contenteditable="plaintext-only" spellcheck="false" data-text="You are (not) alone.">You are (not) alone.</p>
@@ -103,7 +89,7 @@
       <li class="font">
         <div class="font-meta">
           <h3>EVA Opening</h3>
-          <p>Wide logo capitals with a crossbarless A. Lowercase input sets as capitals.</p>
+          <p>Logo capitals with a crossbarless A. Lowercase sets as capitals.</p>
           <button class="copy" data-copy="eva-opening" type="button"><code>.eva-opening</code></button>
         </div>
         <p class="sample eva-opening" contenteditable="plaintext-only" spellcheck="false" data-text="EVANGELION">EVANGELION</p>
@@ -111,7 +97,7 @@
       <li class="font">
         <div class="font-meta">
           <h3>EVA Countdown</h3>
-          <p>Fixed-width seven-segment digits with narrow sans letters.</p>
+          <p>Seven-segment digits, all the same width.</p>
           <button class="copy" data-copy="eva-countdown" type="button"><code>.eva-countdown</code></button>
         </div>
         <p class="sample eva-countdown" contenteditable="plaintext-only" spellcheck="false" data-text="04:59:60" data-timer>04:59:60</p>
@@ -119,7 +105,7 @@
       <li class="font">
         <div class="font-meta">
           <h3>EVA Monolith</h3>
-          <p>Outline capitals, a slashed zero and a broad 1. Lowercase input sets as capitals.</p>
+          <p>Outline capitals with a slashed zero. Lowercase sets as capitals.</p>
           <button class="copy" data-copy="eva-monolith" type="button"><code>.eva-monolith</code></button>
         </div>
         <p class="sample eva-monolith" contenteditable="plaintext-only" spellcheck="false" data-text="01 SOUND ONLY">01 SOUND ONLY</p>
@@ -127,21 +113,17 @@
       <li class="font">
         <div class="font-meta">
           <h3>EVA Relay</h3>
-          <p>Wide, squared lettering for interface labels.</p>
+          <p>Wide, squared interface lettering.</p>
           <button class="copy" data-copy="eva-relay" type="button"><code>.eva-relay</code></button>
         </div>
         <p class="sample eva-relay" contenteditable="plaintext-only" spellcheck="false" data-text="MAGI / 03">MAGI / 03</p>
       </li>
       </ul>
-      <p class="note">Each font covers printable ASCII and common typographic punctuation. There are no
-      Japanese characters and no accented letters.</p>
+      <p class="note">English only: ASCII plus curly quotes and dashes, no accented letters or Japanese. Drawn from the lettering catalogued on <a href="https://fontsinuse.com/uses/28760/neon-genesis-evangelion">Fonts In Use</a>.</p>
     </section>
 
     <section id="effects">
-      <header class="episode">
-        <p class="eva-episode eva-glow">EPISODE:3</p>
-        <h2 class="eva-eyecatch eva-tv">THE TV LOOK</h2>
-      </header>
+      <h2 class="eva-eyecatch">Effects</h2>
       <div class="lab">
         <div class="screen eva-screen eva-grain" id="screen">
           <p class="eva-genesis eva-tv" id="specimen" contenteditable="plaintext-only" spellcheck="false">TAKE CARE<br>OF YOURSELF.</p>
@@ -149,11 +131,11 @@
         <form class="controls" id="controls">
           <label>Font<select id="face"><option value="eva-genesis" selected>EVA Genesis</option><option value="eva-episode">EVA Episode</option><option value="eva-eyecatch">EVA Eyecatch</option><option value="eva-finale">EVA Finale</option><option value="eva-rebuild">EVA Rebuild</option><option value="eva-opening">EVA Opening</option><option value="eva-countdown">EVA Countdown</option><option value="eva-monolith">EVA Monolith</option><option value="eva-relay">EVA Relay</option></select></label>
           <fieldset><legend>Print</legend>
-            <label class="swatch"><input type="radio" name="print" value="eva-ivory" checked><span style="--c:#efe8ec"></span>TV 09 / Warm ivory</label>
-            <label class="swatch"><input type="radio" name="print" value="eva-pearl"><span style="--c:#f5f5fa"></span>TV 01 / Pearl</label>
-            <label class="swatch"><input type="radio" name="print" value="eva-violet"><span style="--c:#e2dcee"></span>TV 12 / Violet</label>
-            <label class="swatch"><input type="radio" name="print" value="eva-silver"><span style="--c:#d6d8dd"></span>TV 26 / Silver</label>
-            <label class="swatch"><input type="radio" name="print" value="eva-red"><span style="--c:#fc3423"></span>Monitor / Red</label>
+            <label class="swatch"><input type="radio" name="print" value="eva-ivory" checked><span style="--c:#efe8ec"></span>Warm ivory</label>
+            <label class="swatch"><input type="radio" name="print" value="eva-pearl"><span style="--c:#f5f5fa"></span>Pearl</label>
+            <label class="swatch"><input type="radio" name="print" value="eva-violet"><span style="--c:#e2dcee"></span>Violet</label>
+            <label class="swatch"><input type="radio" name="print" value="eva-silver"><span style="--c:#d6d8dd"></span>Silver</label>
+            <label class="swatch"><input type="radio" name="print" value="eva-red"><span style="--c:#fc3423"></span>Monitor red</label>
           </fieldset>
           <fieldset><legend>Amount</legend>
             <label class="slider">Softness<input type="range" id="soft" min="0" max="100" value="49"><output for="soft">49</output></label>
@@ -165,67 +147,33 @@
           <button type="reset" class="link">Reset</button>
         </form>
       </div>
-      <button class="code copy" type="button" id="markup" data-copy=""><pre><code id="markup-code"></code></pre></button>
+      <div class="code"><pre><code id="markup-code"></code></pre><button class="copy" type="button" id="markup" data-copy="">Copy</button></div>
     </section>
 
     <section id="use">
-      <header class="episode">
-        <p class="eva-episode eva-glow">EPISODE:4</p>
-        <h2 class="eva-eyecatch eva-tv">ON YOUR SITE</h2>
-      </header>
-      <div class="prose">
-        <p>Link the stylesheet, then add classes. Fonts and effects are separate classes, so any
-        combination works.</p>
+      <h2 class="eva-eyecatch">Use</h2>
 <pre><code>&lt;link rel="stylesheet" href="{{ .Site.Url }}{{ index .Meta "cdn" }}/eva.css"&gt;
 
 &lt;div class="eva-screen eva-red eva-grain"&gt;
   &lt;h1 class="eva-genesis eva-tv"&gt;EVANGELION&lt;/h1&gt;
   &lt;p class="eva-relay eva-glow-80"&gt;MAGI / 03&lt;/p&gt;
 &lt;/div&gt;</code></pre>
-        <table>
-          <tr><th>Fonts</th><td><code>eva-genesis</code> <code>eva-episode</code> <code>eva-eyecatch</code> <code>eva-finale</code> <code>eva-rebuild</code> <code>eva-opening</code> <code>eva-countdown</code> <code>eva-monolith</code> <code>eva-relay</code></td></tr>
-          <tr><th>Prints</th><td><code>eva-ivory</code> (default) <code>eva-pearl</code> <code>eva-violet</code> <code>eva-silver</code> <code>eva-red</code>. Each sets the text color.</td></tr>
-          <tr><th>Effects</th><td><code>eva-soft</code> <code>eva-glow</code> <code>eva-fringe</code> <code>eva-grain</code>, or <code>eva-tv</code> for soft, glow and fringe together.</td></tr>
-          <tr><th>Amounts</th><td>Add 0 to 100 in steps of 10: <code>eva-glow-80</code>. For other values set <code>--eva-soft</code>, <code>--eva-glow</code>, <code>--eva-fringe</code> or <code>--eva-grain</code> to a number from 0 to 1.</td></tr>
-          <tr><th>Panels</th><td><code>eva-screen</code> fills the print's black. <code>eva-live</code> moves the grain. <code>eva-fixed</code> sizes the effects for a 1440 × 1080 frame instead of the font size.</td></tr>
-        </table>
-        <p>Put <code>eva-grain</code> on a container. On the text itself, the softness would blur its own grain.
-        The effects scale with font size, so a 40 px heading looks like a full-screen title card shrunk down.
-        Body text is hard to read through any of them; keep them for display sizes.</p>
-        <p>Without the classes, the fonts work like any other: <code>font-family: 'EVA Genesis', serif;</code>
-        with <code>font-weight: 400</code>. The weight is drawn into each design.</p>
-        <p>To host the files yourself, download the web archive and keep <code>eva.css</code> next to the
-        WOFF2 files. The effects use <code>@property</code> and space-separated <code>rgb()</code>, which
-        Chrome, Edge, Safari 16.4+ and Firefox 128+ support.</p>
-      </div>
-    </section>
-
-    <section id="download" class="download">
-      <header class="episode">
-        <p class="eva-episode eva-glow">EPISODE:5</p>
-        <h2 class="eva-eyecatch eva-tv">DOWNLOAD</h2>
-      </header>
-      <div class="actions">
-        <a class="button primary" href="{{ index .Meta "repo" }}/releases/latest/download/EVA-Type-Web.zip">Web <small>WOFF2 files and eva.css</small></a>
-        <a class="button" href="{{ index .Meta "repo" }}/releases/latest/download/EVA-Type-Desktop.zip">Desktop <small>TTF for macOS, Windows and Linux</small></a>
-        <a class="button" href="{{ index .Meta "repo" }}">Source <small>GitHub</small></a>
-      </div>
-      <p>On macOS, open the TTF files and choose Install in Font Book. On Windows, select them,
-      right-click and choose Install. Each family has one style.</p>
+      <table>
+        <tr><th>Fonts</th><td><code>eva-genesis</code> <code>eva-episode</code> <code>eva-eyecatch</code> <code>eva-finale</code> <code>eva-rebuild</code> <code>eva-opening</code> <code>eva-countdown</code> <code>eva-monolith</code> <code>eva-relay</code></td></tr>
+        <tr><th>Prints</th><td><code>eva-ivory</code> <code>eva-pearl</code> <code>eva-violet</code> <code>eva-silver</code> <code>eva-red</code></td></tr>
+        <tr><th>Effects</th><td><code>eva-soft</code> <code>eva-glow</code> <code>eva-fringe</code> <code>eva-grain</code> <code>eva-tv</code> (soft + glow + fringe)</td></tr>
+        <tr><th>Amounts</th><td><code>eva-glow-80</code>, 0 to 100 in steps of 10, or <code>eva-glow</code> with <code>style="--eva-glow: .65"</code></td></tr>
+        <tr><th>Other</th><td><code>eva-screen</code> fills the background, <code>eva-live</code> moves the grain, <code>eva-fixed</code> sizes effects for a 1440 × 1080 frame</td></tr>
+      </table>
+      <p>Put <code>eva-grain</code> on a container, not on blurred text.</p>
     </section>
   </main>
 
   <footer>
-    <p class="hazard"><span>Unofficial fan work</span></p>
-    <div class="wrap">
-    <p>EVA Type is an unofficial interpretation of the English lettering in <i>Neon Genesis Evangelion</i>
-    and the Rebuild films. It contains no production fonts or screen captures and is not affiliated with
-    khara or Gainax. The fonts do not grant rights to the series name or artwork.</p>
-    <p>Fonts under the <a href="https://openfontlicense.org/">SIL Open Font License 1.1</a>. Genesis and
-    Opening adapt Besley; Episode, Eyecatch, Countdown and Monolith adapt Arimo; Finale and Rebuild adapt
-    Tinos; Relay adapts Michroma. Lettering reference:
-    <a href="https://fontsinuse.com/uses/28760/neon-genesis-evangelion">Fonts In Use</a>.</p>
-    </div>
+    <p>Unofficial fan project, not affiliated with khara or Gainax. Inspired by the
+    <a href="https://fontsinuse.com/uses/28760/neon-genesis-evangelion">Fonts In Use entry for Neon Genesis Evangelion</a>.
+    Fonts under the <a href="https://openfontlicense.org/">SIL OFL 1.1</a>, adapted from Besley, Arimo, Tinos and Michroma.
+    <a href="{{ index .Meta "repo" }}">Source on GitHub</a>.</p>
   </footer>
   <script src="/site.js" defer></script>
 </body>

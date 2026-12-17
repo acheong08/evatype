@@ -8,7 +8,11 @@ document.addEventListener('click', e => {
   if (!button) return;
   navigator.clipboard.writeText(button.dataset.copy).then(() => {
     button.dataset.copied = '';
-    setTimeout(() => delete button.dataset.copied, 1400);
+    if (button.id === 'markup') button.textContent = 'Copied';
+    setTimeout(() => {
+      delete button.dataset.copied;
+      if (button.id === 'markup') button.textContent = 'Copy';
+    }, 1400);
   });
 });
 
@@ -29,7 +33,7 @@ function fitAll() {
 // Every sample follows the tryout box until someone edits that sample directly.
 $('tryout').addEventListener('input', e => {
   for (const el of samples) {
-    if (el.dataset.edited) continue;
+    if ('edited' in el.dataset) continue;
     el.textContent = e.target.value || el.dataset.text;
   }
   fitAll();
@@ -41,7 +45,8 @@ const timer = document.querySelector('[data-timer]');
 if (timer && !still) {
   const start = performance.now();
   const tick = now => {
-    if (!timer.dataset.edited && !$('tryout').value) {
+    // Leave the digits alone while someone is editing them.
+    if (!('edited' in timer.dataset) && document.activeElement !== timer && !$('tryout').value) {
       const left = Math.max(0, 300000 - ((now - start) % 300000));
       const m = Math.floor(left / 60000), s = Math.floor(left / 1000) % 60, c = Math.floor(left / 10) % 100;
       timer.textContent = [m, s, c].map(n => String(n).padStart(2, '0')).join(':');
@@ -86,9 +91,13 @@ function render() {
   $('markup').dataset.copy = code;
 }
 form.addEventListener('input', render);
-form.addEventListener('reset', () => setTimeout(render));
+form.addEventListener('reset', () => setTimeout(() => {
+  delete specimen.dataset.edited;
+  specimen.innerText = opening['eva-genesis'];
+  render();
+}));
 $('face').addEventListener('change', () => {
-  if (specimen.dataset.edited) return;
+  if ('edited' in specimen.dataset) return;
   const row = document.querySelector('.sample.' + $('face').value);
   specimen.innerText = opening[$('face').value] || row.dataset.text;
   render();
