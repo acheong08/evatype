@@ -78,10 +78,11 @@ python package.py    # validates the fonts, writes EVA-Type/Web/eva.css and dist
 
 Publishing a GitHub release runs [`.github/workflows/release.yml`](.github/workflows/release.yml). It builds and validates the fonts, attaches `EVA-Type-Web.zip`, `EVA-Type-Desktop.zip` and `EVA-Type.zip` to the release, and builds the site with the fonts in `/v1/`.
 
-To also deploy to Cloudflare R2, set the repository variable `R2_BUCKET` and the secrets `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` (an R2 API token with Object Read & Write). The deploy job uploads the site, sets cache headers and applies a CORS policy to the bucket. Two settings live in the Cloudflare dashboard for the evatype.dev zone:
+To also deploy to Cloudflare R2, set the repository variable `R2_BUCKET` and the secrets `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` (an R2 API token with Object Read & Write). The deploy job uploads the site and sets cache headers. Three settings live in the Cloudflare dashboard:
 
-- R2 doesn't serve `index.html` for `/`. Add a URL rewrite rule: when the path equals `/`, rewrite the path to `/index.html`.
-- Other sites load the fonts cross-origin. Cloudflare's cache can store a response without the CORS header and serve it to every site, so add a response header transform rule: when the path starts with `/v1/`, set `Access-Control-Allow-Origin: *`.
+- In the bucket's Settings, add evatype.dev as a custom domain and add a CORS policy allowing `GET` and `HEAD` from any origin (`[{"AllowedOrigins":["*"],"AllowedMethods":["GET","HEAD"]}]`).
+- R2 doesn't serve `index.html` for `/`. In the evatype.dev zone, add a URL rewrite rule: when the path equals `/`, rewrite the path to `/index.html`.
+- Other sites load the fonts cross-origin, and Cloudflare's cache can store a response without the CORS header and serve it to every site. In the evatype.dev zone, add a response header transform rule: when the path starts with `/v1/`, set `Access-Control-Allow-Origin: *`.
 
 ## License
 

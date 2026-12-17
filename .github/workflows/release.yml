@@ -2,7 +2,8 @@ name: Release
 
 # Publishing a GitHub release builds the fonts, attaches the archives to the
 # release and builds evatype.dev. If the R2 variables and secrets below are set,
-# it also uploads the site and the hosted CSS to Cloudflare R2.
+# it also uploads the site and the hosted CSS to Cloudflare R2. The token only
+# needs Object Read & Write; CORS is set once in the dashboard (see README).
 #
 #   vars.R2_BUCKET               bucket behind evatype.dev
 #   secrets.R2_ACCOUNT_ID        Cloudflare account ID
@@ -84,11 +85,6 @@ jobs:
       - uses: actions/download-artifact@v4
         with:
           name: evatype
-
-      - name: Allow cross-origin font loading
-        run: |
-          aws s3api put-bucket-cors --endpoint-url "$ENDPOINT" --bucket "${{ vars.R2_BUCKET }}" \
-            --cors-configuration '{"CORSRules":[{"AllowedOrigins":["*"],"AllowedMethods":["GET","HEAD"],"AllowedHeaders":["*"],"MaxAgeSeconds":86400}]}'
 
       - name: Upload fonts and CSS
         run: |
