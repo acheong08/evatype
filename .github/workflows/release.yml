@@ -3,7 +3,8 @@ name: Release
 # Publishing a GitHub release builds the fonts, attaches the archives to the
 # release and builds evatype.dev. If the R2 variables and secrets below are set,
 # it also uploads the site and the hosted CSS to Cloudflare R2. The token only
-# needs Object Read & Write; CORS is set once in the dashboard (see README).
+# needs Object Read & Write. Set CORS once on the bucket in the Cloudflare
+# dashboard: AllowedOrigins *, AllowedMethods GET and HEAD.
 #
 #   vars.R2_BUCKET               bucket behind evatype.dev
 #   secrets.R2_ACCOUNT_ID        Cloudflare account ID
@@ -89,11 +90,17 @@ jobs:
       - name: Upload fonts and CSS
         run: |
           s3() { aws s3 "$@" --endpoint-url "$ENDPOINT" --only-show-errors; }
-          # Fonts and CSS keep a day of cache so fixes in a release reach linked sites.
-          s3 sync "site/build/$CSS_PATH" "$BUCKET/$CSS_PATH" --exclude "*" --include "*.woff2" \
-            --content-type font/woff2 --cache-control "public, max-age=86400"
-          s3 sync "site/build/$CSS_PATH" "$BUCKET/$CSS_PATH" --exclude "*" --include "*.css" \
-            --content-type "text/css; charset=utf-8" --cache-control "public, max-age=86400"
+          # R2 adds Access-Control-Allow-Origin only when a request carries an Origin
+          # header. If Cloudflare's edge cached these files, the first request without
+          # one (a direct visit, a crawler, or a same-origin load on evatype.dev) would
+          # be served to every other site without the header, and their fonts would
+          # fail to load. "private" keeps the edge from caching them; browsers still
+          # cache for a day. cp rather than sync so the headers are rewritten even
+          # when the files haven't changed.
+          s3 cp "site/build/$CSS_PATH" "$BUCKET/$CSS_PATH" --recursive --exclude "*" --include "*.woff2" \
+            --content-type font/woff2 --cache-control "private, max-age=86400"
+          s3 cp "site/build/$CSS_PATH" "$BUCKET/$CSS_PATH" --recursive --exclude "*" --include "*.css" \
+            --content-type "text/css; charset=utf-8" --cache-control "private, max-age=86400"
 
       - name: Upload site
         run: |
