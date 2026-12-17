@@ -5,3 +5,5 @@ repo = "https://github.com/acheong08/evatype"
 # Folder that holds eva.css and the WOFF2 files, relative to url. The release
 # workflow fills it.
 cdn = "v1"
+# Bump when site.css, site.js or screens.js changes. Cache-busts those files.
+assets = "0.3.1"

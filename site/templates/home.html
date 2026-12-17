@@ -15,7 +15,7 @@
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/{{ index .Meta "cdn" }}/EVA-Opening.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/{{ index .Meta "cdn" }}/eva.css">
-  <link rel="stylesheet" href="/site.css">
+  <link rel="stylesheet" href="/site.css?v={{ index .Meta "assets" }}">
 </head>
 <body class="eva-ivory">
   <nav class="bar">
@@ -195,7 +195,7 @@
     Fonts under the <a href="https://openfontlicense.org/">SIL OFL 1.1</a>, adapted from Besley, Arimo, Tinos and Michroma.
     <a href="{{ index .Meta "repo" }}">Source on GitHub</a>.</p>
   </footer>
-  <script src="/site.js" defer></script>
-  <script src="/screens.js" defer></script>
+  <script src="/site.js?v={{ index .Meta "assets" }}" defer></script>
+  <script src="/screens.js?v={{ index .Meta "assets" }}" defer></script>
 </body>
 </html>
