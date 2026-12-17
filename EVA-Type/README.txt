@@ -43,9 +43,20 @@ On macOS, open the TTF files in Desktop and choose Install in Font Book.
 On Windows, select the TTF files, right-click and choose Install. Reopen your
 design app and search its font menu for EVA. Each family has one style.
 
-For websites, keep Web/eva.css and the WOFF2 files together. Link the CSS
-from your page, then use a family name such as font-family: 'EVA Genesis',
-serif; with font-weight: 400. The display weight is built into each design.
+For websites, keep Web/eva.css and the WOFF2 files together and link the
+CSS from your page. Set a font with a class such as eva-genesis, or with
+font-family: 'EVA Genesis', serif; and font-weight: 400. The display weight
+is built into each design.
+
+The same file adds the TV look as classes you can combine, as in
+<h1 class="eva-genesis eva-glow eva-fringe">. Prints: eva-pearl, eva-ivory,
+eva-violet, eva-silver, eva-red. Effects: eva-soft, eva-glow, eva-fringe,
+eva-grain, or eva-tv for the first three. Add a number from 0 to 100 in steps
+of 10 to set an amount (eva-glow-80), or set --eva-glow and the like to any
+value from 0 to 1. eva-screen fills a panel with the print's black. Put
+eva-grain on a container rather than on the text, and add eva-live to
+animate it. The effects scale with font size; eva-fixed keeps them at the
+editor's 1440 px scale. Web/demo.html shows each class in use.
 
 SOURCES AND RIGHTS
 

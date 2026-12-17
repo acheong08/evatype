@@ -1,6 +1,7 @@
 from build import *
 import base64, html, zipfile, shutil
 import ots
+import webcss
 import uharfbuzz as hb
 from io import BytesIO
 
@@ -30,7 +31,8 @@ for face in FACES:
         assert all(g.codepoint!=0 for g in b.glyph_infos) and all(p.x_advance>0 for p in b.glyph_positions)
     rule="@font-face{font-family:'EVA "+face.name+"';src:url('"+web.name+"') format('woff2');font-style:normal;font-weight:400;font-display:swap}\n"
     css+=rule;data+=rule.replace(web.name,'data:font/woff2;base64,'+base64.b64encode(web.read_bytes()).decode('ascii'))
-(OUT/'Web'/'eva.css').write_text(css)
+shutil.copy(ROOT/'web-demo.html',OUT/'Web'/'demo.html')
+(OUT/'Web'/'eva.css').write_text(css+webcss.utilities([(face.name,face.master) for face in FACES]))
 (OUT/'Title-Cards.html').write_text((ROOT/'specimen.html').read_text().replace('/* WEBFONTS */',data).replace('<!-- CREDITS -->',html.escape(credit)))
 print('Validated 18 files and built the standalone editor.')
 if __name__=='__main__' and (OUT/'README.txt').is_file():
