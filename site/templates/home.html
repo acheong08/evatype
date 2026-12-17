@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ .Title }}</title>
   <meta name="description" content="{{ index .Meta "description" }}">
-  <link rel="canonical" href="{{ .Site.Url }}/">
+  <link rel="canonical" href="{{ .Site.Url }}">
   <meta property="og:title" content="EVA Type">
   <meta property="og:description" content="{{ index .Meta "description" }}">
-  <meta property="og:image" content="{{ .Site.Url }}/og.png">
-  <meta property="og:url" content="{{ .Site.Url }}/">
+  <meta property="og:image" content="{{ .Site.Url }}og.png">
+  <meta property="og:url" content="{{ .Site.Url }}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#040303">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="{{ index .Meta "cdn" }}/EVA-Genesis.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="{{ index .Meta "cdn" }}/eva.css">
+  <link rel="preload" href="/{{ index .Meta "cdn" }}/EVA-Genesis.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/{{ index .Meta "cdn" }}/eva.css">
   <link rel="stylesheet" href="/site.css">
 </head>
 <body class="eva-ivory">
