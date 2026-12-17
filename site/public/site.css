@@ -131,6 +131,38 @@ input[type=range], input[type=checkbox] { accent-color: var(--accent); }
 .code { display: block; width: 100%; margin-top: 1.5rem; overflow: hidden; }
 pre { margin: 0; padding: 1rem 1.2rem; max-width: 100%; background: var(--panel); border: 1px solid var(--line); overflow-x: auto; }
 
+#screens { font: 12px/1.5 'EVA Relay', sans-serif; }
+#screens button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+#strip { display: grid; grid-template-columns: repeat(7, 1fr); gap: .65rem; margin-bottom: 1rem; }
+#strip button { border: 1px solid var(--line); overflow: hidden; }
+#strip button:hover { border-color: var(--ink); }
+#strip [aria-pressed=true] { border-color: var(--accent); box-shadow: 0 2px var(--accent); }
+#strip svg { display: block; width: 100%; fill: currentColor; letter-spacing: normal; }
+.workbench { display: grid; grid-template-columns: 1fr 46%; border: 1px solid var(--line); }
+.editor { display: flex; flex-direction: column; min-width: 0; background: var(--panel); }
+.tools { display: flex; align-items: center; gap: 1rem; padding-left: 1rem; border-bottom: 1px solid var(--line); }
+.tools label { margin-right: auto; }
+#screens .tools button { padding: .75rem 0; color: var(--muted); }
+#screens .tools button:hover { color: var(--ink); }
+#screens #run { background: var(--accent); color: black; padding-inline: 1.4rem; }
+#screens #run:hover { background: #ff7a45; }
+#source { flex: 1; height: 0; min-height: 0; resize: none; padding: 1rem; border: none; color: var(--ink); background: transparent; font: 12px/1.75 'EVA Relay', monospace; caret-color: var(--accent); outline-offset: -2px; }
+#result { display: block; width: 100%; height: auto; aspect-ratio: 1; border: none; border-left: 1px solid var(--line); }
+@media (max-width: 860px) {
+  .workbench { grid-template-columns: 1fr; }
+  #result { grid-row: 1; border: 0; }
+  .editor { height: 44svh; min-height: 16rem; }
+  #strip { gap: .3rem; }
+  .tools { padding-left: .6rem; gap: .65rem; font-size: 11px; }
+  .tools label { min-width: 0; overflow-wrap: anywhere; }
+  #screens #run { padding-inline: .8rem; }
+}
+@media (max-width: 520px) {
+  .bar { gap: .75rem; font-size: 11px; }
+  .bar a:last-child { display: none; }
+  #strip { grid-template-columns: repeat(4, 1fr); }
+}
+
 #use p { max-width: 50rem; }
 #use :not(pre) > code { color: var(--accent); font-size: .9em; }
 table { border-collapse: collapse; width: 100%; margin: 1.5rem 0; }

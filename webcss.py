@@ -10,7 +10,7 @@ GENERIC = {'Besley': 'serif', 'Tinos': 'serif'}
 # Print: (ink, ground), the "white" and "black" of each stock in the editor.
 PRINTS = {'pearl': ((245,245,250),(2,3,1)), 'ivory': ((239,232,236),(4,3,3)),
           'violet': ((226,220,238),(10,6,17)), 'silver': ((214,216,221),(2,3,4)),
-          'red': ((252,52,35),(12,2,3))}
+          'red': ((252,52,35),(12,2,3)), 'amber': ((255,113,61),(27,11,6))}
 DEFAULTS = {'soft': .49, 'glow': .47, 'fringe': .43, 'grain': .38}
 STEPS = range(0, 101, 10)
 
@@ -79,6 +79,23 @@ def utilities(faces):
             ','.join(glow) + '{'
             '--eva-halo:0 0 calc(20 * var(--eva-unit)) rgb(var(--eva-tint-glow) / var(--eva-glow));'
             '--eva-halo-core:0 0 calc(6 * var(--eva-unit)) rgb(var(--eva-tint-glow) / calc(var(--eva-glow) * .5))}']
+
+    out += ['', '/* LED display: use eva-led on the panel and eva-segments on its digits.',
+            '   data-off can supply a different unlit pattern, e.g. 88:88. */',
+            '.eva-led{filter:blur(.0042em) drop-shadow(0 0 .018em rgb(var(--eva-tint-glow) / .42))'
+            ' drop-shadow(0 0 .061em rgb(var(--eva-tint-glow) / .3))}',
+            ".eva-segments{display:inline-block;position:relative;font-family:'EVA Countdown',sans-serif;"
+            'font-weight:400;font-style:normal;white-space:nowrap;line-height:1}',
+            '.eva-segments::before{content:"88:88:88" / "";position:absolute;inset:0;'
+            'opacity:var(--eva-dim,.23);pointer-events:none}',
+            '.eva-segments[data-off]::before{content:attr(data-off) / ""}',
+            '/* 60 ticks, every fifth tick longer. --eva-level is a percentage. */',
+            '.eva-meter{display:block;aspect-ratio:960/42;'
+            'background:linear-gradient(to right,currentColor var(--eva-level,100%),'
+            'color-mix(in srgb,currentColor calc(var(--eva-dim,.23) * 100%),transparent) 0);',
+            'mask:repeating-linear-gradient(to right,#000 0 calc(100% / 120),transparent 0 calc(100% / 60))'
+            ' 0 0 / 100% 57% no-repeat,'
+            'repeating-linear-gradient(to right,#000 0 calc(100% / 120),transparent 0 calc(100% / 12))}']
 
     grain = classes('grain')
     out += ['', '/* Grain covers the element with fine noise and faint row-to-row flicker.',

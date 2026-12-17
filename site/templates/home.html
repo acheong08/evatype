@@ -21,6 +21,7 @@
   <nav class="bar">
     <a class="brand eva-opening" href="/">EVA TYPE</a>
     <a href="#fonts">Fonts</a>
+    <a href="#screens">Screens</a>
     <a href="#effects">Effects</a>
     <a href="#use">Use</a>
     <a href="{{ index .Meta "repo" }}">GitHub</a>
@@ -122,6 +123,23 @@
       <p class="note">English only: ASCII plus curly quotes and dashes, no accented letters or Japanese. Drawn from the lettering catalogued on <a href="https://fontsinuse.com/uses/28760/neon-genesis-evangelion">Fonts In Use</a>.</p>
     </section>
 
+    <section id="screens" data-css="{{ .Site.Url }}{{ index .Meta "cdn" }}/eva.css">
+      <h2 class="eva-eyecatch">Screens</h2>
+      <div id="strip" role="group" aria-label="Choose a screen"></div>
+      <div class="workbench">
+        <div class="editor">
+          <div class="tools">
+            <label for="source" id="scene-name"></label>
+            <button type="button" id="restore">Reset</button>
+            <button type="button" id="copy-source">Copy</button>
+            <button type="button" id="run" title="Run (Ctrl or Command + Enter)">Run</button>
+          </div>
+          <textarea id="source" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+        </div>
+        <iframe id="result" title="Screen preview" sandbox="allow-scripts" loading="lazy" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </section>
+
     <section id="effects">
       <h2 class="eva-eyecatch">Effects</h2>
       <div class="lab">
@@ -136,6 +154,7 @@
             <label class="swatch"><input type="radio" name="print" value="eva-violet"><span style="--c:#e2dcee"></span>Violet</label>
             <label class="swatch"><input type="radio" name="print" value="eva-silver"><span style="--c:#d6d8dd"></span>Silver</label>
             <label class="swatch"><input type="radio" name="print" value="eva-red"><span style="--c:#fc3423"></span>Monitor red</label>
+            <label class="swatch"><input type="radio" name="print" value="eva-amber"><span style="--c:#ff713d"></span>Amber</label>
           </fieldset>
           <fieldset><legend>Amount</legend>
             <label class="slider">Softness<input type="range" id="soft" min="0" max="100" value="49"><output for="soft">49</output></label>
@@ -160,7 +179,8 @@
 &lt;/div&gt;</code></pre>
       <table>
         <tr><th>Fonts</th><td><code>eva-genesis</code> <code>eva-episode</code> <code>eva-eyecatch</code> <code>eva-finale</code> <code>eva-rebuild</code> <code>eva-opening</code> <code>eva-countdown</code> <code>eva-monolith</code> <code>eva-relay</code></td></tr>
-        <tr><th>Prints</th><td><code>eva-ivory</code> <code>eva-pearl</code> <code>eva-violet</code> <code>eva-silver</code> <code>eva-red</code></td></tr>
+        <tr><th>Prints</th><td><code>eva-ivory</code> <code>eva-pearl</code> <code>eva-violet</code> <code>eva-silver</code> <code>eva-red</code> <code>eva-amber</code></td></tr>
+        <tr><th>LED</th><td><code>eva-led</code> adds glow, <code>eva-segments</code> shows unlit digits behind the time, <code>eva-meter</code> draws 60 ticks. Set <code>--eva-level: 75%</code> to light 45 of them.</td></tr>
         <tr><th>Effects</th><td><code>eva-soft</code> <code>eva-glow</code> <code>eva-fringe</code> <code>eva-grain</code> <code>eva-tv</code> (soft + glow + fringe)</td></tr>
         <tr><th>Amounts</th><td><code>eva-glow-80</code>, 0 to 100 in steps of 10, or <code>eva-glow</code> with <code>style="--eva-glow: .65"</code></td></tr>
         <tr><th>Other</th><td><code>eva-screen</code> fills the background, <code>eva-live</code> moves the grain, <code>eva-fixed</code> sizes effects for a 1440 × 1080 frame</td></tr>
@@ -176,5 +196,6 @@
     <a href="{{ index .Meta "repo" }}">Source on GitHub</a>.</p>
   </footer>
   <script src="/site.js" defer></script>
+  <script src="/screens.js" defer></script>
 </body>
 </html>

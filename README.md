@@ -31,7 +31,8 @@ Then add classes. Fonts and effects are separate classes, so any combination wor
 | | Classes |
 |---|---|
 | Fonts | `eva-genesis` `eva-episode` `eva-eyecatch` `eva-finale` `eva-rebuild` `eva-opening` `eva-countdown` `eva-monolith` `eva-relay` |
-| Prints | `eva-ivory` (default) `eva-pearl` `eva-violet` `eva-silver` `eva-red`. Each sets the text color. |
+| Prints | `eva-ivory` (default) `eva-pearl` `eva-violet` `eva-silver` `eva-red` `eva-amber`. Each sets the text color. |
+| LED | `eva-led` adds glow to the panel. `eva-segments` draws dim `88:88:88` behind the digits (use `data-off="88:88"` for shorter times). `eva-meter` lights a percentage of 60 ticks with `style="--eva-level: 75%"`. |
 | Effects | `eva-soft` `eva-glow` `eva-fringe` `eva-grain`, or `eva-tv` for soft, glow and fringe together |
 | Amounts | Append 0 to 100 in steps of 10, as in `eva-glow-80`, or use `eva-glow` with `style="--eva-glow: .65"` |
 | Other | `eva-screen` fills the print's black, `eva-live` moves the grain, `eva-fixed` sizes the effects for a 1440 × 1080 frame instead of the font size |
