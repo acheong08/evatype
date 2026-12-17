@@ -1,0 +1,17 @@
+# Python environment and caches
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Reference stills, local browsers and proof renders
+/.research/
+
+# Generated distribution (keep the hand-written README)
+/EVA-Type.zip
+/EVA-Type/*
+!/EVA-Type/README.txt
+
+# macOS
+.DS_Store
