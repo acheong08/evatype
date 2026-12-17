@@ -1,0 +1,160 @@
+/* Layout and chrome for evatype.dev. The lettering and TV effects come from eva.css. */
+:root {
+  --ink: rgb(239 232 236);
+  --muted: rgb(239 232 236 / .62);
+  --ground: #040303;
+  --panel: #0c0a0b;
+  --line: rgb(239 232 236 / .14);
+  --accent: #ff5b1a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4rem; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { color: var(--accent); }
+code, pre { font: 14px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.bar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; gap: 1.5rem; align-items: center;
+  padding: .7rem clamp(1rem, 4vw, 3rem);
+  background: rgb(4 3 3 / .9);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+.bar a { text-decoration: none; color: var(--muted); }
+.bar a:hover { color: var(--ink); }
+.bar .brand { color: var(--ink); font-size: 15px; letter-spacing: .04em; margin-right: auto; }
+
+/* Hero: the layout of an episode title card. Sizes are fractions of the card
+   width, taken from the 1440 px card in the original editor. */
+.hero { padding: clamp(2.5rem, 7vw, 6rem) clamp(1rem, 4vw, 3rem) clamp(3rem, 8vw, 7rem); }
+/* Keep the whole card in view on short screens. */
+.card { container-type: inline-size; max-width: min(1280px, 100svh); margin: 0 auto; }
+.card p, .card h1 { margin: 0; line-height: 1; white-space: nowrap; }
+.card .top { font-size: 12.6cqw; line-height: .853; }
+.card .mast { font-size: 27cqw; width: max-content; margin: .04em 0 .06em -.01em; }
+.card .label { font-size: 7cqw; }
+.card .title { font-size: 9.6cqw; text-align: right; margin-top: .1em; }
+
+main > section { max-width: 1280px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); }
+main > section + section { margin-top: clamp(5rem, 12vw, 9rem); }
+
+.intro { margin-top: clamp(2.5rem, 6vw, 4rem); }
+.intro > p { font-size: clamp(18px, 2vw, 22px); max-width: 44em; margin: 0 0 2rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: 1.25rem; }
+.button {
+  display: inline-flex; flex-direction: column; gap: .15rem;
+  padding: .85rem 1.3rem;
+  border: 1px solid var(--ink);
+  text-decoration: none;
+  font: 15px/1.2 'EVA Relay', sans-serif;
+  letter-spacing: .03em;
+}
+.button small { font: 13px/1.2 system-ui, sans-serif; color: var(--muted); letter-spacing: 0; }
+.button.primary { background: var(--accent); border-color: var(--accent); color: #000; }
+.button.primary small { color: rgb(0 0 0 / .7); }
+.button:hover { border-color: var(--accent); }
+.button.primary:hover { color: #000; background: #ff7a45; }
+
+/* Low specificity so .snippet, .code and the font list can set display and size. */
+:where(button.copy) {
+  all: unset; box-sizing: border-box; cursor: pointer; position: relative;
+}
+button.copy::after {
+  content: 'Copy'; position: absolute; right: .6rem; top: 50%; translate: 0 -50%;
+  font: 12px/1 system-ui, sans-serif; color: var(--muted);
+  opacity: 0; transition: opacity .15s;
+}
+button.copy:hover::after, button.copy:focus-visible::after { opacity: 1; }
+button.copy[data-copied]::after { content: 'Copied'; color: var(--accent); opacity: 1; }
+.snippet { display: block; width: 100%; padding: .8rem 4.5rem .8rem 1rem; background: var(--panel); border: 1px solid var(--line); overflow-x: auto; }
+.snippet code { white-space: nowrap; }
+
+/* Section heads: the episode label and title from the end of each eyecatch. */
+.episode { margin-bottom: 2rem; }
+.episode p { margin: 0; font-size: clamp(1.4rem, 3vw, 2.2rem); line-height: 1; }
+.episode h2 { margin: .1em 0 0; font-weight: 400; font-size: clamp(2.8rem, 9vw, 6.5rem); line-height: 1; }
+
+.tryout { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1.25rem; color: var(--muted); font-size: 14px; }
+input[type=text] {
+  font: inherit; font-size: 17px; color: var(--ink);
+  background: var(--panel); border: 1px solid var(--line); padding: .7rem .9rem; max-width: 34rem;
+}
+input[type=text]:focus { border-color: var(--accent); outline: none; }
+
+.fonts { list-style: none; margin: 0; padding: 0 clamp(1rem, 3vw, 2rem); border: 1px solid var(--line); }
+.font { display: grid; grid-template-columns: minmax(12rem, 17rem) 1fr; gap: 2rem; align-items: center; padding: 1.6rem 0; }
+.font + .font { border-top: 1px solid var(--line); }
+.font h3 { margin: 0; font: 14px/1.3 'EVA Relay', sans-serif; letter-spacing: .04em; }
+.font-meta p { margin: .3rem 0 .5rem; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.font-meta code { font-size: 13px; color: var(--accent); }
+.font-meta .copy { padding-right: 4rem; }
+.sample { margin: 0; font-size: clamp(2.6rem, 6.4vw, 5.6rem); line-height: 1.1; white-space: nowrap; overflow: hidden; outline: none; }
+.sample:focus { box-shadow: inset 0 -2px var(--accent); }
+.note { color: var(--muted); font-size: 14px; }
+
+/* Effects lab */
+.lab { display: grid; grid-template-columns: 1fr 19rem; gap: 1.5rem; align-items: start; }
+.screen { container-type: inline-size; aspect-ratio: 4 / 3; display: grid; place-items: center; padding: 6%; overflow: hidden; }
+.screen p { margin: 0; font-size: 12cqw; line-height: 1; text-align: center; outline: none; }
+.controls { display: grid; gap: 1.25rem; font-size: 14px; }
+.controls label, .controls legend { color: var(--muted); }
+.controls select {
+  display: block; width: 100%; margin-top: .35rem; padding: .55rem .6rem;
+  font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--line);
+}
+fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: .45rem; }
+legend { padding: 0; margin-bottom: .45rem; }
+.swatch { display: flex; align-items: center; gap: .6rem; cursor: pointer; }
+.swatch input { position: absolute; opacity: 0; }
+.swatch span { width: 1.1rem; height: 1.1rem; background: var(--c); box-shadow: 0 0 0 1px var(--line); }
+.swatch:has(input:checked) { color: var(--ink); }
+.swatch:has(input:checked) span { box-shadow: 0 0 0 2px var(--ground), 0 0 0 3px var(--accent); }
+.swatch:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+.slider { display: grid; grid-template-columns: 5.5rem 1fr 2rem; align-items: center; gap: .6rem; }
+.slider output { text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+input[type=range], input[type=checkbox] { accent-color: var(--accent); }
+.check { display: flex; gap: .5rem; align-items: center; }
+.link { all: unset; cursor: pointer; justify-self: start; color: var(--muted); text-decoration: underline; text-underline-offset: .2em; }
+.link:hover { color: var(--accent); }
+.code { display: block; width: 100%; margin-top: 1.5rem; overflow: hidden; }
+.code pre { max-width: 100%; }
+.code pre, .prose pre { margin: 0; padding: 1rem 1.2rem; background: var(--panel); border: 1px solid var(--line); overflow-x: auto; }
+
+.prose { max-width: 50rem; }
+.prose p { margin: 1.25rem 0; }
+.prose :not(pre) > code { color: var(--accent); font-size: .85em; }
+table { border-collapse: collapse; width: 100%; margin: 2rem 0; font-size: 15px; }
+th, td { text-align: left; vertical-align: top; padding: .8rem 1rem .8rem 0; border-top: 1px solid var(--line); }
+th { font: 13px/1.6 'EVA Relay', sans-serif; letter-spacing: .04em; white-space: nowrap; width: 7rem; }
+td code { display: inline-block; }
+
+.download > p { color: var(--muted); max-width: 40em; }
+
+footer { margin-top: clamp(5rem, 12vw, 9rem); padding-bottom: 3rem; color: var(--muted); font-size: 14px; }
+footer .wrap { max-width: 1280px; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 3rem); }
+footer .wrap p { max-width: 48em; }
+.hazard {
+  margin: 0 0 2.5rem; padding: .9rem 0;
+  background: repeating-linear-gradient(-45deg, var(--accent) 0 16px, #000 16px 32px);
+  text-align: center;
+}
+.hazard span { display: inline-block; padding: .35rem .9rem; background: #000; color: var(--accent); font: 13px/1 'EVA Relay', sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+
+@media (max-width: 860px) {
+  .lab { grid-template-columns: 1fr; }
+  .font { grid-template-columns: 1fr; gap: .6rem; }
+  .bar a:not(.brand):not([href="#fonts"]):not([href="#download"]) { display: none; }
+}

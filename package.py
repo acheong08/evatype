@@ -31,12 +31,21 @@ for face in FACES:
         assert all(g.codepoint!=0 for g in b.glyph_infos) and all(p.x_advance>0 for p in b.glyph_positions)
     rule="@font-face{font-family:'EVA "+face.name+"';src:url('"+web.name+"') format('woff2');font-style:normal;font-weight:400;font-display:swap}\n"
     css+=rule;data+=rule.replace(web.name,'data:font/woff2;base64,'+base64.b64encode(web.read_bytes()).decode('ascii'))
-shutil.copy(ROOT/'web-demo.html',OUT/'Web'/'demo.html')
 (OUT/'Web'/'eva.css').write_text(css+webcss.utilities([(face.name,face.master) for face in FACES]))
-(OUT/'Title-Cards.html').write_text((ROOT/'specimen.html').read_text().replace('/* WEBFONTS */',data).replace('<!-- CREDITS -->',html.escape(credit)))
-print('Validated 18 files and built the standalone editor.')
+print('Validated 18 files and wrote Web/eva.css.')
+if (ROOT/'specimen.html').is_file():
+    (OUT/'Title-Cards.html').write_text((ROOT/'specimen.html').read_text().replace('/* WEBFONTS */',data).replace('<!-- CREDITS -->',html.escape(credit)))
+    print('Built the standalone editor.')
+
+# Release archives: everything, desktop fonts only, and web fonts with CSS.
+BUNDLES={'EVA-Type.zip':('',),
+         'EVA-Type-Desktop.zip':('Desktop/','Licenses/','README.txt','Title-Cards.html','TV-Print.png'),
+         'EVA-Type-Web.zip':('Web/','Licenses/','README.txt')}
 if __name__=='__main__' and (OUT/'README.txt').is_file():
-    with zipfile.ZipFile('EVA-Type.zip','w',compression=zipfile.ZIP_DEFLATED) as z:
-        for p in sorted(OUT.rglob('*')):
-            if p.is_file() and not p.name.startswith('.'):z.write(p,p.relative_to(ROOT))
-    with zipfile.ZipFile('EVA-Type.zip') as z: assert z.testzip() is None;print(len(z.namelist()),'files packaged')
+    DIST=ROOT/'dist'; DIST.mkdir(exist_ok=True)
+    for archive,parts in BUNDLES.items():
+        with zipfile.ZipFile(DIST/archive,'w',compression=zipfile.ZIP_DEFLATED) as z:
+            for p in sorted(OUT.rglob('*')):
+                rel=p.relative_to(OUT).as_posix()
+                if p.is_file() and not p.name.startswith('.') and rel.startswith(parts):z.write(p,p.relative_to(ROOT))
+        with zipfile.ZipFile(DIST/archive) as z: assert z.testzip() is None;print(archive,len(z.namelist()),'files')

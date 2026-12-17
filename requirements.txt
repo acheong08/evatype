@@ -1,0 +1,5 @@
+fonttools[woff]==4.*
+skia-pathops
+numpy
+opentype-sanitizer
+uharfbuzz

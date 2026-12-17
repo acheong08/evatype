@@ -1,18 +1,14 @@
 EVA TYPE   /   English display fonts   /   1.0
 
-Open Title-Cards.html in your browser. It works offline and includes all nine
-fonts. Change any line, then choose Save PNG for a 1440 × 1080 image. Scroll
-down to pick a type sample and try it with your own words. Switching layouts
-replaces the text, so save any card you want to keep first.
+Try all nine fonts and the TV effects in your browser at https://evatype.dev
 
 THE TV LOOK
 
-The default uses a pinkish white (#EFE8EC) against near-black (#040303).
-Try Pearl for a brighter print or Silver for a dimmer one. Softness rounds the
-edges. Glow spreads light onto the background. Fringe shifts red and blue in
-opposite directions. Grain adds fine variations in brightness. Choose View
-clean to compare the same lettering in sharp white on black. Save PNG exports
-the current view, including these effects when they are on.
+The default print uses a pinkish white (#EFE8EC) against near-black
+(#040303). Try Pearl for a brighter print or Silver for a dimmer one.
+Softness rounds the edges. Glow spreads light onto the background. Fringe
+shifts red and blue in opposite directions. Grain adds fine variations in
+brightness. On the web, eva.css applies all of these as classes; see below.
 
 For a similar treatment in a graphics editor, start with the colors above.
 At 1440 × 1080, try a 2.3 px Gaussian blur. Put a second copy underneath,
@@ -55,8 +51,10 @@ eva-grain, or eva-tv for the first three. Add a number from 0 to 100 in steps
 of 10 to set an amount (eva-glow-80), or set --eva-glow and the like to any
 value from 0 to 1. eva-screen fills a panel with the print's black. Put
 eva-grain on a container rather than on the text, and add eva-live to
-animate it. The effects scale with font size; eva-fixed keeps them at the
-editor's 1440 px scale. Web/demo.html shows each class in use.
+animate it. The effects scale with font size; eva-fixed sizes them for a
+1440 × 1080 frame instead.
+
+To skip hosting the files, link the copy at https://evatype.dev/v1/eva.css
 
 SOURCES AND RIGHTS
 

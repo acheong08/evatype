@@ -1,0 +1,108 @@
+name: Release
+
+# Publishing a GitHub release builds the fonts, attaches the archives to the
+# release and builds evatype.dev. If the R2 variables and secrets below are set,
+# it also uploads the site and the hosted CSS to Cloudflare R2.
+#
+#   vars.R2_BUCKET               bucket behind evatype.dev
+#   secrets.R2_ACCOUNT_ID        Cloudflare account ID
+#   secrets.R2_ACCESS_KEY_ID     R2 API token with Object Read & Write
+#   secrets.R2_SECRET_ACCESS_KEY
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  # Folder for eva.css on the site. Change it, and cdn in site/config.toml,
+  # only for a release that breaks class names or font metrics.
+  CSS_PATH: v1
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+
+      - name: Install build dependencies
+        run: pip install -r requirements.txt
+
+      - name: Build fonts
+        run: python build.py
+
+      - name: Validate and package
+        run: python package.py
+
+      - name: Attach archives to the release
+        if: github.event_name == 'release'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "${{ github.event.release.tag_name }}" dist/*.zip --clobber
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: stable
+          cache: false
+
+      - name: Build site
+        run: |
+          go install github.com/dannyvankooten/gozer@latest
+          rm -rf "site/public/$CSS_PATH"
+          cp -r EVA-Type/Web "site/public/$CSS_PATH"
+          cd site && "$(go env GOPATH)/bin/gozer" build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evatype
+          path: |
+            dist/*.zip
+            site/build
+
+  deploy:
+    needs: build
+    if: vars.R2_BUCKET != ''
+    runs-on: ubuntu-latest
+    env:
+      AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+      AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+      AWS_DEFAULT_REGION: auto
+      # R2 rejects the checksums newer AWS CLI versions send by default.
+      AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+      AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+      ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com
+      BUCKET: s3://${{ vars.R2_BUCKET }}
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: evatype
+
+      - name: Allow cross-origin font loading
+        run: |
+          aws s3api put-bucket-cors --endpoint-url "$ENDPOINT" --bucket "${{ vars.R2_BUCKET }}" \
+            --cors-configuration '{"CORSRules":[{"AllowedOrigins":["*"],"AllowedMethods":["GET","HEAD"],"AllowedHeaders":["*"],"MaxAgeSeconds":86400}]}'
+
+      - name: Upload fonts and CSS
+        run: |
+          s3() { aws s3 "$@" --endpoint-url "$ENDPOINT" --only-show-errors; }
+          # Fonts and CSS keep a day of cache so fixes in a release reach linked sites.
+          s3 sync "site/build/$CSS_PATH" "$BUCKET/$CSS_PATH" --exclude "*" --include "*.woff2" \
+            --content-type font/woff2 --cache-control "public, max-age=86400"
+          s3 sync "site/build/$CSS_PATH" "$BUCKET/$CSS_PATH" --exclude "*" --include "*.css" \
+            --content-type "text/css; charset=utf-8" --cache-control "public, max-age=86400"
+
+      - name: Upload site
+        run: |
+          s3() { aws s3 "$@" --endpoint-url "$ENDPOINT" --only-show-errors; }
+          s3 sync site/build "$BUCKET" --exclude "$CSS_PATH/*" --exclude "*.html" \
+            --cache-control "public, max-age=3600"
+          s3 sync site/build "$BUCKET" --exclude "*" --include "*.html" \
+            --content-type "text/html; charset=utf-8" --cache-control "public, max-age=300"
